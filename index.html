@@ -1,0 +1,1343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendBazaar Deluxe - Indian Clothing Store</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #feca57;
+            --accent: #5f27cd;
+            --light: #f7f1e3;
+            --dark: #2c2c54;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff9f0;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section {
+            scroll-margin-top: 100px;
+        }
+        
+        .add-to-cart {
+            transition: all 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+        
+        .search-bar {
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            box-shadow: 0 0 0 3px rgba(95, 39, 205, 0.3);
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full"></div>
+                <a href="#" class="title-font text-2xl font-bold text-gray-800">TrendBazaar</a>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#men" class="nav-link text-gray-700 hover:text-purple-600">Men</a>
+                <a href="#women" class="nav-link text-gray-700 hover:text-purple-600">Women</a>
+                <a href="#kids" class="nav-link text-gray-700 hover:text-purple-600">Kids</a>
+                <a href="#login" class="nav-link text-gray-700 hover:text-purple-600">Login</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-purple-600">Contact</a>
+                <a href="#reviews" class="nav-link text-gray-700 hover:text-purple-600">Reviews</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search..." class="search-bar px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-purple-500 w-40 md:w-64">
+                    <i data-feather="search" class="absolute right-3 top-2.5 text-gray-400"></i>
+                </div>
+                <button class="relative p-2 rounded-full hover:bg-gray-100">
+                    <i data-feather="shopping-cart"></i>
+                    <span class="absolute -top-1 -right-1 bg-purple-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-2">
+                <a href="#men" class="py-2 text-gray-700 hover:text-purple-600">Men</a>
+                <a href="#women" class="py-2 text-gray-700 hover:text-purple-600">Women</a>
+                <a href="#kids" class="py-2 text-gray-700 hover:text-purple-600">Kids</a>
+                <a href="#login" class="py-2 text-gray-700 hover:text-purple-600">Login</a>
+                <a href="#contact" class="py-2 text-gray-700 hover:text-purple-600">Contact</a>
+                <a href="#reviews" class="py-2 text-gray-700 hover:text-purple-600">Reviews</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-yellow-100 via-pink-100 to-purple-100 py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="title-font text-4xl md:text-6xl font-bold text-gray-800 mb-4 fade-in">Embrace Indian Elegance</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto fade-in">Discover the finest collection of traditional and contemporary Indian wear</p>
+            <div class="flex justify-center space-x-4 fade-in">
+                <a href="#men" class="px-6 py-3 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition duration-300">Shop Men</a>
+                <a href="#women" class="px-6 py-3 bg-pink-500 text-white rounded-full hover:bg-pink-600 transition duration-300">Shop Women</a>
+                <a href="#kids" class="px-6 py-3 bg-yellow-500 text-white rounded-full hover:bg-yellow-600 transition duration-300">Shop Kids</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Men Section -->
+    <section id="men" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">Men's Collection</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/blue kurta 01.jpg" alt="Blue Kurta" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Blue Kurta</h3>
+                        <p class="text-gray-600 mb-2">Handcrafted pure cotton</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹899</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/white sherwani 02.jpg" alt="White Sherwani" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">White Sherwani</h3>
+                        <p class="text-gray-600 mb-2">Royal wedding collection</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹4,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/denim jeans 03 - Copy.jpg" alt="Denim Jeans" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Denim Jeans</h3>
+                        <p class="text-gray-600 mb-2">Premium quality denim</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,299</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/printed shirt 04.jpg" alt="Printed Shirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Printed Shirt</h3>
+                        <p class="text-gray-600 mb-2">Casual summer wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹799</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/jaket fusion 05.jpg" alt="Indo-Western Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Indo-Western Jacket</h3>
+                        <p class="text-gray-600 mb-2">Fusion style</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,599</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/dhoti set 06.jpg" alt="Dhoti Set" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Dhoti Set</h3>
+                        <p class="text-gray-600 mb-2">Traditional wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,199</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/kurta pyjama 07.jpg" alt="Kurta Pyjama" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kurta Pyjama</h3>
+                        <p class="text-gray-600 mb-2">Comfortable ethnic wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,299</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/pathani suit 08.jpg" alt="Pathani Suit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Pathani Suit</h3>
+                        <p class="text-gray-600 mb-2">Classic design</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,499</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/pathani jacket 09.jpg" alt="Bandhgala Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Bandhgala Jacket</h3>
+                        <p class="text-gray-600 mb-2">Formal ethnic wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹2,299</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 10 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/nehru jacket 10.jpg" alt="Cotton Nehru Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Nehru Jacket</h3>
+                        <p class="text-gray-600 mb-2">Lightweight summer wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,699</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 11 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/silk kuta 11.jpg" alt="Silk Kurta" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Silk Kurta</h3>
+                        <p class="text-gray-600 mb-2">Premium silk fabric</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,899</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 12 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/chudidar set 12.jpg" alt="Churidar Set" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Churidar Set</h3>
+                        <p class="text-gray-600 mb-2">Stylish ethnic wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,599</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 13 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/linene shirt 13.jpg" alt="Linen Shirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Linen Shirt</h3>
+                        <p class="text-gray-600 mb-2">Breathable fabric</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,099</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 14 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/jodhpuri suit 14.jpg" alt="Jodhpuri Suit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Jodhpuri Suit</h3>
+                        <p class="text-gray-600 mb-2">Royal attire</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹3,499</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 15 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/trouser 15.jpg" alt="Cotton Trousers" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Trousers</h3>
+                        <p class="text-gray-600 mb-2">Comfortable bottoms</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹899</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 16 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/indo western suit 16.jpg" alt="Indo-Western Suit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Indo-Western Suit</h3>
+                        <p class="text-gray-600 mb-2">Modern ethnic wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹2,199</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 17 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/printed kurta 17.jpg" alt="Printed Kurta" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Printed Kurta</h3>
+                        <p class="text-gray-600 mb-2">Festive wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,199</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 18 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/cotton jacket 18.jpg" alt="Cotton Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Jacket</h3>
+                        <p class="text-gray-600 mb-2">Casual outerwear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,499</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 19 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/silk sherwani 19.jpg" alt="Silk Sherwani" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Silk Sherwani</h3>
+                        <p class="text-gray-600 mb-2">Wedding collection</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹5,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 20 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="images/cotton shirt 20.jpg" alt="Cotton Shirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Shirt</h3>
+                        <p class="text-gray-600 mb-2">Everyday wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹699</span>
+                            <button class="add-to-cart px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women Section -->
+    <section id="women" class="section py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">Women's Collection</h2>
+                <div class="w-20 h-1 bg-pink-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women 01.jpg" alt="Silk Saree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Silk Saree</h3>
+                        <p class="text-gray-600 mb-2">Traditional drape</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹2,499</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women02.jpg" alt="Lehenga Choli" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Lehenga Choli</h3>
+                        <p class="text-gray-600 mb-2">Festive wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹3,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women03.jpg" alt="Anarkali Suit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Anarkali Suit</h3>
+                        <p class="text-gray-600 mb-2">Floor-length elegance</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,799</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women04.jpg" alt="Cotton Kurti" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Kurti</h3>
+                        <p class="text-gray-600 mb-2">Casual everyday wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹699</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women05.jpg" alt="Designer Gown" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Designer Gown</h3>
+                        <p class="text-gray-600 mb-2">Party wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹2,699</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women06.jpg" alt="Printed Palazzo" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Printed Palazzo</h3>
+                        <p class="text-gray-600 mb-2">Comfortable bottoms</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹899</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women07.jpg" alt="Georgette Saree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Georgette Saree</h3>
+                        <p class="text-gray-600 mb-2">Lightweight drape</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,599</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women08.jfif" alt="Chikankari Suit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Chikankari Suit</h3>
+                        <p class="text-gray-600 mb-2">Hand embroidered</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,899</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women09.jpg" alt="Banarasi Silk Saree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Banarasi Silk Saree</h3>
+                        <p class="text-gray-600 mb-2">Traditional weave</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹3,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 10 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women10.jpg" alt="Indo-Western Dress" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Indo-Western Dress</h3>
+                        <p class="text-gray-600 mb-2">Fusion style</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 11 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women11.jpg" alt="Cotton Top" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Top</h3>
+                        <p class="text-gray-600 mb-2">Casual wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹599</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 12 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women12.jpg" alt="Silk Lehenga" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Silk Lehenga</h3>
+                        <p class="text-gray-600 mb-2">Wedding collection</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹5,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 13 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women13.jpg" alt="Printed Skirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Printed Skirt</h3>
+                        <p class="text-gray-600 mb-2">Stylish bottom wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹799</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 14 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women14.jpg" alt="Kanjivaram Saree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kanjivaram Saree</h3>
+                        <p class="text-gray-600 mb-2">South Indian silk</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹4,499</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 15 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women15.jfif" alt="Embroidered Kurti" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Embroidered Kurti</h3>
+                        <p class="text-gray-600 mb-2">Handcrafted details</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,299</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 16 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women16.jpg" alt="Velvet Gown" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Velvet Gown</h3>
+                        <p class="text-gray-600 mb-2">Party wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹2,999</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 17 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women17.jpg" alt="Cotton Leggings" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Cotton Leggings</h3>
+                        <p class="text-gray-600 mb-2">Comfortable wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹499</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 18 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women18.jpg" alt="Printed Dupatta" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Printed Dupatta</h3>
+                        <p class="text-gray-600 mb-2">Stylish accessory</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹399</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 19 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women19.jfif" alt="Bandhani Saree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Bandhani Saree</h3>
+                        <p class="text-gray-600 mb-2">Tie-dye pattern</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹2,199</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 20 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="women image/women20.jpg" alt="Gota Patti Suit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Gota Patti Suit</h3>
+                        <p class="text-gray-600 mb-2">Traditional embroidery</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,799</span>
+                            <button class="add-to-cart px-3 py-1 bg-pink-500 text-white rounded hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Section -->
+    <section id="kids" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">Kid's Collection</h2>
+                <div class="w-20 h-1 bg-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids-01.jpg" alt="Kids Kurta Set" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Kurta Set</h3>
+                        <p class="text-gray-600 mb-2">Traditional wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹799</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids02.jpg" alt="Kids Frock" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Frock</h3>
+                        <p class="text-gray-600 mb-2">Casual wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹599</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids03.jfif" alt="Kids T-shirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids T-shirt</h3>
+                        <p class="text-gray-600 mb-2">Comfortable wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹299</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids04.jfif" alt="Kids Jeans" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Jeans</h3>
+                        <p class="text-gray-600 mb-2">Durable denim</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹499</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids05.jpg" alt="Kids Sherwani" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Sherwani</h3>
+                        <p class="text-gray-600 mb-2">Wedding wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹1,299</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids06.jpg" alt="Kids Lehenga" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Lehenga</h3>
+                        <p class="text-gray-600 mb-2">Festive wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹999</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids07.jpg" alt="Kids Shirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Shirt</h3>
+                        <p class="text-gray-600 mb-2">Formal wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹399</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids08.jpg" alt="Kids Dress" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Dress</h3>
+                        <p class="text-gray-600 mb-2">Party wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹699</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids09.jpg" alt="Kids Shorts" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Shorts</h3>
+                        <p class="text-gray-600 mb-2">Casual wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹349</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 10 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids10.jpg" alt="Kids Jumpsuit" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Jumpsuit</h3>
+                        <p class="text-gray-600 mb-2">Comfortable wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹599</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 11 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids11.jpg" alt="Kids Ethnic Set" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Ethnic Set</h3>
+                        <p class="text-gray-600 mb-2">Traditional look</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹899</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 12 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids12.jpg" alt="Kids Leggings" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Leggings</h3>
+                        <p class="text-gray-600 mb-2">Stretchy comfort</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹299</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 13 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids13.jpg" alt="Kids Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Jacket</h3>
+                        <p class="text-gray-600 mb-2">Winter wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹699</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 14 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids14.jpg" alt="Kids Saree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Saree</h3>
+                        <p class="text-gray-600 mb-2">Miniature style</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹799</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 15 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids15.jpg" alt="Kids Sweater" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Sweater</h3>
+                        <p class="text-gray-600 mb-2">Woolen comfort</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹599</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 16 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids16.jpg" alt="Kids Track Pants" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Track Pants</h3>
+                        <p class="text-gray-600 mb-2">Active wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹449</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 17 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids17.jpg" alt="Kids Dungaree" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Dungaree</h3>
+                        <p class="text-gray-600 mb-2">Stylish outfit</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹749</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 18 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids18.jfif" alt="Kids Ethnic Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Ethnic Jacket</h3>
+                        <p class="text-gray-600 mb-2">Wedding wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹899</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 19 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids19.jpg" alt="Kids Skirt" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Skirt</h3>
+                        <p class="text-gray-600 mb-2">Casual wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹399</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 20 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden fade-in">
+                    <img src="kids image/kids20.jpg" alt="Kids Traditional Set" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Kids Traditional Set</h3>
+                        <p class="text-gray-600 mb-2">Festive wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹999</span>
+                            <button class="add-to-cart px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="section py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-md">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-600 to-pink-500 p-6 text-center">
+                    <h2 class="title-font text-2xl font-bold text-white">Login to TrendBazaar</h2>
+                </div>
+                <div class="p-6">
+                    <form>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-6">
+                            <label for="password" class="block text-gray-700 mb-2">Password</label>
+                            <input type="password" id="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition duration-300">Login</button>
+                        <div class="mt-4 text-center">
+                            <a href="#" class="text-purple-600 hover:underline">Forgot password?</a>
+                            <p class="text-gray-600 mt-2">Don't have an account? <a href="#" class="text-purple-600 hover:underline">Sign up</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Get in Touch</h3>
+                    <p class="text-gray-600 mb-6">Have questions about our products or services? Feel free to reach out to us using the form or contact details below.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <i data-feather="map-pin" class="text-purple-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Address</h4>
+                                <p class="text-gray-600">123 Fashion Street, Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i data-feather="mail" class="text-purple-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-600">info@trendbazaar.com</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div>
+                    <form>
+                        <div class="grid grid-cols-1 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-1">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Your email">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-gray-700 mb-1">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Subject">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 mb-1">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Your message"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition duration-300">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">Customer Reviews</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-purple-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Rajesh Kumar</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The quality of the kurta I purchased exceeded my expectations. Perfect fit and comfortable fabric. Will definitely shop again!"</p>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-pink-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Priya Sharma</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Beautiful saree with excellent craftsmanship. The colors are vibrant just as shown in the picture. Delivery was super fast too!"</p>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-yellow-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Anita Patel</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Bought a lehenga for my daughter's wedding. The fabric is premium and the stitching is perfect. Very happy with my purchase."</p>
+                </div>
+                
+                <!-- Review 4 -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Vikram Singh</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The sherwani I ordered was perfect for my brother's wedding. Great quality and excellent customer service when I needed sizing advice."</p>
+                </div>
+                
+                <!-- Review 5 -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-green-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Neha Gupta</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The kids' ethnic wear collection is amazing! Bought a kurta set for my son and he looked adorable. Fabric is soft and comfortable."</p>
+                </div>
+                
+                <!-- Review 6 -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-red-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Deepak Verma</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Excellent shopping experience. The clothes are true to size and the quality is much better than other online stores I've tried."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 bg-gradient-to-r from-purple-600 to-pink-500 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="title-font text-2xl md:text-3xl font-bold mb-4">Subscribe to Our Newsletter</h2>
+            <p class="mb-6 max-w-2xl mx-auto">Get updates on new arrivals, special offers and fashion tips straight to your inbox.</p>
+            <div class="flex flex-col sm:flex-row justify-center max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="px-4 py-3 rounded-l-lg sm:rounded-r-none rounded-r-lg sm:rounded-l-lg w-full focus:outline-none text-gray-800">
+                <button class="px-6 py-3 bg-yellow-500 text-white font-medium rounded-r-lg sm:rounded-l-none rounded-l-lg sm:rounded-r-lg mt-2 sm:mt-0 sm:ml-2 hover:bg-yellow-600 transition duration-300">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="title-font text-xl font-bold text-white mb-4">TrendBazaar</h3>
+                    <p class="mb-4">Your one-stop shop for authentic Indian clothing and fashion.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-purple-600 transition duration-300">
+                            <i data-feather="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-500 transition duration-300">
+                            <i data-feather="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-400 transition duration-300">
+                            <i data-feather="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-500 transition duration-300">
+                            <i data-feather="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#men" class="hover:text-purple-400 transition duration-300">Men's Collection</a></li>
+                        <li><a href="#women" class="hover:text-purple-400 transition duration-300">Women's Collection</a></li>
+                        <li><a href="#kids" class="hover:text-purple-400 transition duration-300">Kids' Collection</a></li>
+                        <li><a href="#reviews" class="hover:text-purple-400 transition duration-300">Customer Reviews</a></li>
+                        <li><a href="#contact" class="hover:text-purple-400 transition duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-purple-400 transition duration-300">My Account</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition duration-300">Order Tracking</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition duration-300">Wishlist</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition duration-300">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition duration-300">Returns & Exchanges</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="w-4 h-4 mt-1 mr-2"></i>
+                            <span>123 Fashion Street, Mumbai, India</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="mail" class="w-4 h-4 mt-1 mr-2"></i>
+                            <span>info@trendbazaar.com</span>
+                        </li>
+                        
+                        <li class="flex items-start">
+                            <i data-feather="clock" class="w-4 h-4 mt-1 mr-2"></i>
+                            <span>Mon-Sat: 10AM - 8PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2023 TrendBazaar. All rights reserved. Designed with <i data-feather="heart" class="w-4 h-4 inline text-pink-500"></i> in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-purple-600 text-white rounded-full shadow-lg hidden hover:bg-purple-700 transition duration-300">
+        <i data-feather="arrow-up" class="w-6 h-6 mx-auto"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Add to cart animation
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const cartCount = document.querySelector('.relative span');
+                let count = parseInt(cartCount.textContent);
+                cartCount.textContent = count + 1;
+                
+                // Pulse animation
+                cartCount.classList.add('animate-ping');
+                setTimeout(() => {
+                    cartCount.classList.remove('animate-ping');
+                }, 500);
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize feather icons
+            feather.replace();
+            
+            // Animate elements when they come into view
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
